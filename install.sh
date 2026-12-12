@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Instalador do Darkweb para macOS e Linux: baixa o executável `darkweb` da última release pública (sem Python, Node
 # nem login), confere o SHA-256, extrai os arquivos do programa na pasta de dados (`darkweb setup`), cria o atalho do
-# Studio e instala as dependências (`darkweb setup all`).
+# Darkweb e instala as dependências (`darkweb setup all`).
 #
 # Uso:
 #   curl -fsSL https://raw.githubusercontent.com/thecodecodex/darkweb/main/install.sh | bash
 #
 # Variáveis: DARKWEB_INSTALL_DIR (padrão ~/.darkweb/bin), DARKWEB_HOME (pasta de dados; padrão ~/Darkweb),
-# DARKWEB_NO_SETUP=1 (não instala as dependências), DARKWEB_NO_APP=1 (sem atalho), DARKWEB_NO_OPEN=1 (não abre o Studio).
+# DARKWEB_NO_SETUP=1 (não instala as dependências), DARKWEB_NO_APP=1 (sem atalho), DARKWEB_NO_OPEN=1 (não abre o Darkweb).
 set -euo pipefail
 
 REPO="thecodecodex/darkweb"
@@ -93,5 +93,5 @@ fi
 
 if [ "${DARKWEB_NO_OPEN:-}" != "1" ] && (: </dev/tty) 2>/dev/null; then
   "$DEST_DIR/darkweb" studio >/dev/null 2>&1 &
-  echo "Studio aberto no navegador (darkweb studio)."
+  echo "Darkweb aberto no navegador (darkweb ui)."
 fi

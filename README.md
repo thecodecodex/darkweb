@@ -1,6 +1,6 @@
 # Darkweb
 
-**Darkweb Studio** is a local video production studio for YouTube channels: one executable that is both a CLI
+**Darkweb** is a local video production studio for YouTube channels: one executable that is both a CLI
 (`darkweb`) and a web panel running only on your machine. Scripts, narration, scenes, renders, thumbnails, Shorts,
 live-stream clips and publishing, all from one place. Your channels, videos and settings stay in a folder on your
 computer (`~/Darkweb` by default).
@@ -23,28 +23,28 @@ irm https://raw.githubusercontent.com/thecodecodex/darkweb/main/install.ps1 | ie
 ```
 
 The installer downloads the latest release to `~/.darkweb/bin`, checks its SHA-256, runs `darkweb setup` (creates
-`~/Darkweb` and unpacks the program files: engine, templates, guides), adds **Darkweb Studio** to your system's app
+`~/Darkweb` and unpacks the program files: engine, templates, guides), adds **Darkweb** to your system's app
 list and installs the external tools in pinned versions (`darkweb setup ffmpeg node python ytdlp edge-tts`). No GitHub
 account is needed.
 
 - `DARKWEB_HOME` picks another data folder; `DARKWEB_INSTALL_DIR` another folder for the executable.
-- `DARKWEB_NO_SETUP=1` skips the tools, `DARKWEB_NO_APP=1` the app shortcut and `DARKWEB_NO_OPEN=1` opening the Studio.
+- `DARKWEB_NO_SETUP=1` skips the tools, `DARKWEB_NO_APP=1` the app shortcut and `DARKWEB_NO_OPEN=1` opening the Darkweb.
 - The realistic voice (PyTorch, several GB) is optional: `darkweb setup voice`.
 - `darkweb setup status` shows what is installed and where.
 - While no stable release is published, the installer takes the newest `dev` release and says so; switch with
-  `darkweb update --channel estavel` once a stable one is out.
+  `darkweb update --channel stable` once a stable one is out.
 - Prefer manual install? Download the file for your system from
   [Releases](https://github.com/thecodecodex/darkweb/releases/latest) and compare it with `checksums.txt`.
 
 ## Updates
 
-`darkweb update` (and the Studio, in the background) installs new versions from this repository. Every release's
+`darkweb update` (and the Darkweb, in the background) installs new versions from this repository. Every release's
 `checksums.txt` is signed (Ed25519, `checksums.txt.sig`) and the updater refuses a release whose signature does not
 match the key built into the executable. `darkweb update --rollback` goes back to the previous version. After an
 update, the new program files are unpacked into your data folder without touching your channels, settings, videos or
 any file you changed (the new version of those goes to `<file>.new`).
 
-Channels: `estavel` (stable, default) and `dev` (every change, marked as pre-release):
+Channels: `stable` (default) and `dev` (every change, marked as pre-release):
 `darkweb update --channel dev`.
 
 Large files (template previews and speech-recognition models) are downloaded on first use from the `assets` release

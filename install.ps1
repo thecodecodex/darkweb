@@ -6,7 +6,7 @@
 #   irm https://raw.githubusercontent.com/thecodecodex/darkweb/main/install.ps1 | iex
 #
 # Variáveis: DARKWEB_INSTALL_DIR (padrão ~\.darkweb\bin), DARKWEB_HOME (pasta de dados; padrão ~\Darkweb),
-# DARKWEB_NO_SETUP=1 (não instala as dependências), DARKWEB_NO_APP=1 (sem atalho), DARKWEB_NO_OPEN=1 (não abre o Studio).
+# DARKWEB_NO_SETUP=1 (não instala as dependências), DARKWEB_NO_APP=1 (sem atalho), DARKWEB_NO_OPEN=1 (não abre o Darkweb).
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 
@@ -19,9 +19,9 @@ if (-not [Environment]::Is64BitOperatingSystem) { throw "O Darkweb precisa do Wi
 # a release mais nova do canal estável (v<ANO.MES.BUILD>); sem nenhuma, a mais nova do canal dev (-dev)
 $releases = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases?per_page=30" -Headers @{ Accept = "application/vnd.github+json" }
 $tags = @($releases | Where-Object { -not $_.draft } | ForEach-Object { $_.tag_name })
-$tag = $tags | Where-Object { $_ -match '^v\d+\.\d+\.\d+$' } | Select-Object -First 1
+$tag = $tags | Where-Object { $_ -match '^v[0-9]+\.[0-9]+\.[0-9]+$' } | Select-Object -First 1
 if (-not $tag) {
-    $tag = $tags | Where-Object { $_ -match '^v\d+\.\d+\.\d+-dev$' } | Select-Object -First 1
+    $tag = $tags | Where-Object { $_ -match '^v[0-9]+\.[0-9]+\.[0-9]+-dev$' } | Select-Object -First 1
     if ($tag) { Write-Warning "Nenhuma versão estável publicada ainda; instalando o canal dev ($tag)." }
 }
 if (-not $tag) { throw "Nenhuma release do Darkweb encontrada em github.com/$repo." }
@@ -75,5 +75,5 @@ if ($env:DARKWEB_NO_SETUP -ne "1") {
 
 if ($env:DARKWEB_NO_OPEN -ne "1" -and [Environment]::UserInteractive) {
     Start-Process -FilePath $exe -ArgumentList "studio" -WindowStyle Hidden
-    Write-Host "Studio aberto no navegador (darkweb studio)."
+    Write-Host "Darkweb aberto no navegador (darkweb ui)."
 }
