@@ -16,14 +16,9 @@ $asset = "darkweb-windows-amd64.exe"
 
 if (-not [Environment]::Is64BitOperatingSystem) { throw "O Darkweb precisa do Windows de 64 bits." }
 
-# a release mais nova do canal estável (v<ANO.MES.BUILD>); sem nenhuma, a mais nova do canal dev (-dev)
+# a release mais nova (v<ANO.MES.BUILD>)
 $releases = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases?per_page=30" -Headers @{ Accept = "application/vnd.github+json" }
-$tags = @($releases | Where-Object { -not $_.draft } | ForEach-Object { $_.tag_name })
-$tag = $tags | Where-Object { $_ -match '^v[0-9]+\.[0-9]+\.[0-9]+$' } | Select-Object -First 1
-if (-not $tag) {
-    $tag = $tags | Where-Object { $_ -match '^v[0-9]+\.[0-9]+\.[0-9]+-dev$' } | Select-Object -First 1
-    if ($tag) { Write-Warning "Nenhuma versão estável publicada ainda; instalando o canal dev ($tag)." }
-}
+$tag = $releases | Where-Object { -not $_.draft } | ForEach-Object { $_.tag_name } | Where-Object { $_ -match '^v[0-9]+\.[0-9]+\.[0-9]+$' } | Select-Object -First 1
 if (-not $tag) { throw "Nenhuma release do Darkweb encontrada em github.com/$repo." }
 
 $base = "https://github.com/$repo/releases/download/$tag"

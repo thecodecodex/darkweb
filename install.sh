@@ -31,14 +31,10 @@ asset="darkweb-${os}-${arch}"
 
 command -v curl >/dev/null 2>&1 || { echo "curl não encontrado." >&2; exit 1; }
 
-# a release mais nova do canal estável (v<ANO.MES.BUILD>); sem nenhuma, a mais nova do canal dev (-dev)
+# a release mais nova (v<ANO.MES.BUILD>)
 tags="$(curl -fsSL -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$REPO/releases?per_page=30" \
   | grep -o '"tag_name": *"[^"]*"' | sed 's/.*"\([^"]*\)"$/\1/')"
 tag="$(printf '%s\n' "$tags" | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -1 || true)"
-if [ -z "$tag" ]; then
-  tag="$(printf '%s\n' "$tags" | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+-dev$' | head -1 || true)"
-  [ -n "$tag" ] && echo "Aviso: nenhuma versão estável publicada ainda; instalando o canal dev ($tag)."
-fi
 if [ -z "$tag" ]; then
   echo "Nenhuma release do Darkweb encontrada em github.com/$REPO." >&2
   exit 1

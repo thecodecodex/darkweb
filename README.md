@@ -31,8 +31,6 @@ account is needed.
 - `DARKWEB_NO_SETUP=1` skips the tools, `DARKWEB_NO_APP=1` the app shortcut and `DARKWEB_NO_OPEN=1` opening the Darkweb.
 - The realistic voice (PyTorch, several GB) is optional: `darkweb setup voice`.
 - `darkweb setup status` shows what is installed and where.
-- While no stable release is published, the installer takes the newest `dev` release and says so; switch with
-  `darkweb update --channel stable` once a stable one is out.
 - Prefer manual install? Download the file for your system from
   [Releases](https://github.com/thecodecodex/darkweb/releases/latest) and compare it with `checksums.txt`.
 
@@ -43,9 +41,6 @@ account is needed.
 match the key built into the executable. `darkweb update --rollback` goes back to the previous version. After an
 update, the new program files are unpacked into your data folder without touching your channels, settings, videos or
 any file you changed (the new version of those goes to `<file>.new`).
-
-Channels: `stable` (default) and `dev` (every change, marked as pre-release):
-`darkweb update --channel dev`.
 
 Large files (template previews and speech-recognition models) are downloaded on first use from the `assets` release
 of this repository, each one checked against a pinned SHA-256.
